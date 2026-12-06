@@ -1,0 +1,74 @@
+plugins {
+	id 'fabric-loom' version '1.7-SNAPSHOT'
+	id 'maven-publish'
+}
+
+repositories {
+	mavenCentral()
+	maven { url = 'https' + '://' + 'maven.fabricmc.net/' }
+	maven { url = 'https' + '://' + 'maven.valkyrienskies.org/' }
+	maven { url = 'https' + '://' + 'maven.terraformersmc.com' }
+	maven { url = 'https' + '://' + 'api.modrinth.com/maven' }
+	maven { url = 'https' + '://' + 'mvn.devos.one/snapshots/' }
+	maven { url = 'https' + '://' + 'mvn.devos.one/releases/' }
+	maven { url = 'https' + '://' + 'raw.githubusercontent.com/Fuzss/modresources/main/maven/' }
+	flatDir { dirs 'libs' }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	modCompileOnly files("libs/create_tweaked_controllers-0.1.0.jar")
+	modLocalRuntime files("libs/create_tweaked_controllers-0.1.0.jar")
+
+	// Architectury, Kotlin & Cloth Config (Modrinth Maven)
+	modImplementation "maven.modrinth:lhGA9TYQ:WbL7MStR"
+	modImplementation "net.fabricmc:fabric-language-kotlin:1.10.17+kotlin.1.9.22"
+	modImplementation("maven.modrinth:cloth-config:11.1.118+fabric") {
+		exclude(group: "net.fabricmc.fabric-api")
+	}
+
+	// Valkyrien Skies 2 (Fabric 1.20.1 - 2.3.0-beta.12 Create 0.5.1-f compatible)
+	modImplementation("maven.modrinth:V5ujR2yw:wDYLclLS") {
+		exclude group: "net.fabricmc.fabric-api"
+	}
+
+
+	// Create Fabric 1.20.1 (Ponder aur CreateRegistrate ke liye)
+	modImplementation("com.simibubi.create:create-fabric-1.20.1:0.5.1-f-build.1417+mc1.20.1") {
+		exclude group: "net.fabricmc.fabric-api"
+	}
+
+	// Forge Config API Port (Config system ke liye)
+	modImplementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:8.0.0"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 17
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_17
+	targetCompatibility = JavaVersion.VERSION_17
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+
+	from("LICENSE") {
+		rename { "${it}_$projectName"}
+	}
+}

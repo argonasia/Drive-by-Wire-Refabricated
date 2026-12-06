@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "drivebywire",
+	"version": "${version}",
+	"name": "Drive-By-Wire Refabricated",
+	"description": "Unofficial Fabric port of Drive-By-Wire by stratodonut / Endal.",
+	"authors": [
+		"stratodonut (Original Author)",
+		"Argon_Asia (Fabric Port)"
+	],
+	"contact": {
+		"sources": "https://github.com/argonasia/Drive-by-Wire-Refabricated"
+	},
+	"license": "MIT",
+	"icon": "logo.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"edn.stratodonut.drivebywire.DriveByWireMod"
+		],
+		"client": [
+			"edn.stratodonut.drivebywire.client.DriveByWireClient"
+		]
+	},
+	"mixins": [
+		"drivebywire.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.15.0",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*",
+		"valkyrienskies": "*"
+	}
+}

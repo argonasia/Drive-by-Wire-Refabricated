@@ -1,0 +1,26 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "edn.stratodonut.drivebywire.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"mixins": [
+		"MixinServerLevel",
+		"MixinSignalGetter",
+		"compat.MixinLecternControllerBlock",
+		"compat.MixinLecternControllerBlockEntity",
+		"compat.MixinLinkedControllerInputPacket",
+		"compat.MixinLinkedControllerStopLecternPacket",
+		"compat.MixinLecternTweakedBlock",
+		"compat.MixinTweakedController",
+		"compat.MixinTweakedControllerAxisPacket",
+		"compat.MixinTweakedControllerButtonPacket",
+		"compat.MixinTweakedControllerStopLecternPacket"
+	],
+	"client": [
+		"client.MixinMouseHandler",
+		"client.MixinSnqHandler"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
